@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Sostenibilità Barilla – Report e iniziative</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family:'Montserrat', Arial, sans-serif;
+      background:#f4f6f8;
+      color:#222;
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    img{
+      max-width:100%;
+      height:auto;
+      display:block;
+    }
+
+    header{
+      background:linear-gradient(135deg,#2e7d32,#66bb6a);
+      color:white;
+      padding:40px 20px 80px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    header::after{
+      content:"";
+      position:absolute;
+      bottom:-60px;
+      left:50%;
+      transform:translateX(-50%);
+      width:140%;
+      height:120px;
+      background:#f4f6f8;
+      border-radius:50%;
+    }
+
+    .header-inner{
+      max-width:1100px;
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+    }
+
+    .logo{
+      font-weight:600;
+      letter-spacing:2px;
+      font-size:0.9rem;
+      text-transform:uppercase;
+      opacity:0.9;
+    }
+
+    .hero-title{
+      font-size:2.2rem;
+      margin-top:15px;
+    }
+
+    .hero-subtitle{
+      margin-top:10px;
+      font-size:1rem;
+      max-width:650px;
+      margin-left:auto;
+      margin-right:auto;
+      opacity:0.95;
+    }
+
+    .hero-tag{
+      display:inline-block;
+      margin-top:20px;
+      padding:6px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.15);
+      font-size:0.8rem;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    nav{
+      background:white;
+      box-shadow:0 2px 8px rgba(0,0,0,0.06);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .nav-inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 20px;
+    }
+
+    .nav-brand{
+      font-weight:600;
+      font-size:0.95rem;
+      color:#2e7d32;
+    }
+
+    .nav-links{
+      list-style:none;
+      display:flex;
+      gap:20px;
+      font-size:0.9rem;
+    }
+
+    .nav-links a{
+      padding:6px 0;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-3px;
+      width:0;
+      height:2px;
+      background:#2e7d32;
+      transition:width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    main{
+      max-width:1100px;
+      margin:0 auto;
+      padding:20px;
+      margin-top:-40px;
+    }
+
+    section{
+      background:white;
+      border-radius:12px;
+      padding:25px 20px;
+      margin-bottom:20px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    section h2{
+      font-size:1.4rem;
+      margin-bottom:10px;
+      color:#2e7d32;
+    }
+
+    section p{
+      font-size:0.95rem;
+      margin-bottom:8px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:2fr 1.5fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      background:#e8f5e9;
+      color:#2e7d32;
+      font-size:0.75rem;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      margin-bottom:10px;
+    }
+
+    .highlight-box{
+      background:#f9fafb;
+      border-radius:10px;
+      padding:15px;
+      font-size:0.9rem;
+      border:1px solid #e0e0e0;
+    }
+
+    .highlight-box strong{
+      color:#2e7d32;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      margin-top:10px;
+    }
+
+    .card{
+      border-radius:10px;
+      padding:16px;
+      background:#f9fafb;
+      border:1px solid #e0e0e0;
+      font-size:0.9rem;
+    }
+
+    .card h3{
+      font-size:1rem;
+      margin-bottom:6px;
+      color:#1b5e20;
+    }
+
+    .badge{
+      display:inline-block;
+      font-size:0.7rem;
+      padding:3px 8px;
+      border-radius:999px;
+      background:#e3f2fd;
+      color:#1565c0;
+      margin-bottom:6px;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+
+    .report-layout{
+      display:grid;
+      grid-template-columns:2fr 1.5fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .report-list{
+      list-style:none;
+      font-size:0.9rem;
+    }
+
+    .report-list li{
+      margin-bottom:10px;
+      padding-left:18px;
+      position:relative;
+    }
+
+    .report-list li::before{
+      content:"•";
+      position:absolute;
+      left:0;
+      top:0;
+      color:#2e7d32;
+    }
+
+    .download-box{
+      background:#e8f5e9;
+      border-radius:10px;
+      padding:18px;
+      border:1px solid #c8e6c9;
+      text-align:center;
+    }
+
+    .download-box p{
+      margin-bottom:12px;
+    }
+
+    .btn-primary{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:999px;
+      background:#2e7d32;
+      color:white;
+      font-size:0.9rem;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn-primary:hover{
+      background:#256428;
+      transform:translateY(-1px);
+    }
+
+    .btn-secondary{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:white;
+      color:#2e7d32;
+      font-size:0.8rem;
+      border:1px solid #2e7d32;
+      cursor:pointer;
+      margin-top:8px;
+      transition:background 0.2s ease-out,color 0.2s ease-out;
+    }
+
+    .btn-secondary:hover{
+      background:#2e7d32;
+      color:white;
+    }
+
+    .steps{
+      list-style:none;
+      font-size:0.9rem;
+      counter-reset:step;
+    }
+
+    .steps li{
+      margin-bottom:12px;
+      padding-left:32px;
+      position:relative;
+    }
+
+    .steps li::before{
+      counter-increment:step;
+      content:counter(step);
+      position:absolute;
+      left:0;
+      top:0;
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      background:#2e7d32;
+      color:white;
+      font-size:0.8rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+    }
+
+    footer{
+      text-align:center;
+      padding:18px 10px 26px;
+      font-size:0.8rem;
+      color:#555;
+    }
+
+    footer span{
+      color:#2e7d32;
+      font-weight:600;
+    }
+
+    @media(max-width:900px){
+      .grid-2,
+      .report-layout,
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      header{
+        padding-bottom:60px;
+      }
+
+      main{
+        margin-top:-20px;
+      }
+    }
+
+    @media(max-width:600px){
+      .hero-title{
+        font-size:1.7rem;
+      }
+
+      .nav-inner{
+        flex-direction:column;
+        gap:8px;
+      }
+
+      .nav-links{
+        gap:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">Project Work – Università Pegaso</div>
+      <h1 class="hero-title">Sostenibilità Barilla</h1>
+      <p class="hero-subtitle">
+        Analisi del report di sostenibilità di Barilla, azienda del settore alimentare, con focus su ambiente, persone e filiera.
+      </p>
+      <div class="hero-tag">Settore primario · Responsabilità sociale d’impresa</div>
+    </div>
+  </header>
+
+  <nav aria-label="Navigazione principale">
+    <div class="nav-inner">
+      <div class="nav-brand">Barilla · Sostenibilità</div>
+      <ul class="nav-links">
+        <li><a href="#azienda">Azienda</a></li>
+        <li><a href="#sostenibilita">Pilastri ESG</a></li>
+        <li><a href="#report">Report di sostenibilità</a></li>
+        <li><a href="#processo">Processo di sviluppo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="azienda">
+      <span class="pill">Contesto aziendale</span>
+      <h2>Il gruppo Barilla nel settore primario</h2>
+
+      <div class="grid-2">
+        <div>
+          <p>
+            Barilla è uno dei principali gruppi alimentari italiani, attivo nella produzione di pasta, sughi, prodotti da forno e derivati cerealicoli. 
+            Opera lungo la filiera agroalimentare, collaborando con agricoltori e fornitori di materie prime in diversi Paesi.
+          </p>
+          <p>
+            L’azienda si inserisce nel <strong>settore primario</strong> attraverso la gestione e il coordinamento delle filiere agricole, 
+            promuovendo contratti di coltivazione, selezione di sementi e pratiche agronomiche orientate alla sostenibilità.
+          </p>
+          <p>
+            Il report di sostenibilità di Barilla descrive le performance ambientali, sociali ed economiche del gruppo, 
+            evidenziando l’impegno verso la riduzione dell’impatto ambientale, la tutela delle persone e la trasparenza verso gli stakeholder.
+          </p>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Focus dell’ultimo report di sostenibilità</strong>
+          <p>
+            Nell’ultimo report Barilla pone particolare attenzione a:
+          </p>
+          <ul class="report-list">
+            <li>Riduzione delle emissioni lungo la filiera produttiva.</li>
+            <li>Promozione di pratiche agricole sostenibili e tracciabili.</li>
+            <li>Tutela del benessere dei lavoratori e delle comunità locali.</li>
+            <li>Innovazione di prodotto per un’alimentazione più sana e responsabile.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sostenibilita">
+      <span class="pill">Pilastri ESG</span>
+      <h2>Impegno per la sostenibilità</h2>
+      <p>
+        Le attività di sostenibilità di Barilla possono essere lette attraverso tre dimensioni principali: 
+        ambiente, persone e filiera responsabile. Di seguito una sintesi delle iniziative chiave.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="badge">Ambiente</div>
+          <h3>Agricoltura sostenibile</h3>
+          <p>
+            Barilla promuove l’uso di pratiche agricole a basso impatto, la rotazione colturale e la riduzione di fertilizzanti e pesticidi,
+            in collaborazione con agricoltori e partner tecnici.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="badge">Persone</div>
+          <h3>Responsabilità sociale</h3>
+          <p>
+            L’azienda investe in sicurezza sul lavoro, formazione continua e inclusione, 
+            garantendo condizioni eque lungo la filiera e supportando le comunità locali.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="badge">Filiera</div>
+          <h3>Trasparenza e tracciabilità</h3>
+          <p>
+            Attraverso sistemi di tracciabilità e reportistica, Barilla rende visibili gli impatti della propria attività, 
+            comunicando in modo trasparente con consumatori e stakeholder.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="report">
+      <span class="pill">Report di sostenibilità</span>
+      <h2>Consultazione e download dei report</h2>
+
+      <div class="report-layout">
+        <div>
+          <p>
+            I report di sostenibilità di Barilla raccolgono dati quantitativi e qualitativi sulle performance ambientali, sociali ed economiche del gruppo.
+            Rappresentano uno strumento fondamentale di <strong>trasparenza</strong> e di dialogo con gli stakeholder.
+          </p>
+          <p>
+            Attraverso la pagina ufficiale dedicata alla sostenibilità è possibile consultare gli ultimi report pubblicati, 
+            scaricarli in formato digitale e approfondire le strategie di lungo periodo dell’azienda.
+          </p>
+
+          <ul class="report-list">
+            <li>Indicatori ambientali (emissioni, consumi idrici, energia, packaging).</li>
+            <li>Politiche per i lavoratori, la diversità e l’inclusione.</li>
+            <li>Relazioni con fornitori, agricoltori e comunità locali.</li>
+            <li>Obiettivi futuri e allineamento agli standard internazionali di sostenibilità.</li>
+          </ul>
+        </div>
+
+        <aside class="download-box" aria-label="Area download report di sostenibilità">
+          <p><strong>Scarica i report di sostenibilità Barilla</strong></p>
+          <p style="font-size:0.9rem;">
+            Verrai reindirizzato alla sezione ufficiale del sito Barilla dedicata alla sostenibilità, 
+            dove sono disponibili gli ultimi report in formato PDF.
+          </p>
+          <a class="btn-primary" href="https://www.barillagroup.com/it/sostenibilita/" target="_blank" rel="noopener">
+            Vai ai report ufficiali
+          </a>
+          <br>
+          <a class="btn-secondary" href="https://www.barillagroup.com/it" target="_blank" rel="noopener">
+            Visita il sito istituzionale
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="processo">
+      <span class="pill">Sviluppo del progetto</span>
+      <h2>Processo di sviluppo della pagina web</h2>
+      <p>
+        La pagina è stata progettata per essere semplice, intuitiva e coerente con l’identità visiva di un’azienda alimentare 
+        attenta alla sostenibilità. Di seguito una sintesi del processo seguito.
+      </p>
+
+      <ul class="steps">
+        <li>
+          <strong>Analisi del report di sostenibilità Barilla.</strong> 
+          Identificazione dei temi chiave (ambiente, persone, filiera) e degli elementi da comunicare in modo chiaro al visitatore.
+        </li>
+        <li>
+          <strong>Definizione della struttura informativa.</strong> 
+          Suddivisione della pagina in sezioni: contesto aziendale, pilastri di sostenibilità, report e download, processo di sviluppo.
+        </li>
+        <li>
+          <strong>Progettazione grafica in HTML e CSS.</strong> 
+          Utilizzo di una palette verde, layout a griglia, card e pulsanti per migliorare leggibilità e usabilità.
+        </li>
+        <li>
+          <strong>Attenzione all’accessibilità.</strong> 
+          Uso di elementi semantici (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), 
+          testo alternativo implicito, contrasti cromatici adeguati e navigazione chiara.
+        </li>
+        <li>
+          <strong>Integrazione del link ai report ufficiali.</strong> 
+          Inserimento di un’area dedicata al download che rimanda alla pagina di sostenibilità di Barilla, 
+          in linea con la richiesta di consentire l’accesso ai report.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Project Work <span>Università Pegaso</span> · Sviluppo pagina web su report di sostenibilità Barilla
+    </p>
+  </footer>
+
+</body>
+</html>
